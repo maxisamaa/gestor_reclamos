@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Reclamos Resueltos{% endblock %}
+
+{% block content %}
+<h2>Reclamos Resueltos</h2>
+<hr>
+
+{% if reclamos %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Título</th>
+            <th>Creación</th>
+            <th>Resuelto por</th>
+            <th>Fecha de resolución</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reclamo in reclamos %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ reclamo.titulo }}</td>
+            <td>{{ reclamo.fecha_creacion|date:"d/m/Y H:i" }}</td>
+            <td>{{ reclamo.perfil.user.username }}</td>
+            <td>{{ reclamo.fecha_resolucion|date:"d/m/Y H:i" }}</td>
+            <td>
+                <a href="{% url 'detalle_reclamo' reclamo.pk %}" class="btn btn-sm btn-primary">Ver</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay reclamos resueltos.</p>
+{% endif %}
+{% endblock %}

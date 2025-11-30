@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Reclamos{% endblock %}
+
+{% block content %}
+<h2>Mis Reclamos Pendientes</h2>
+<hr>
+
+{% if reclamos %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Título</th>
+            <th>Creación</th>
+            <th>Asignado a</th>   
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reclamo in reclamos %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ reclamo.titulo }}</td>
+            <td>{{ reclamo.fecha_creacion|date:"d/m/Y H:i" }}</td>
+            <td>{{ reclamo.perfil }}</td> 
+            <td>
+                <a href="{% url 'detalle_reclamo' reclamo.pk %}" class="btn btn-sm btn-primary">Ver</a>
+                
+                <form action="{% url 'resolver_reclamo' reclamo.pk %}" method="post" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-success">Marcar como resuelto</button>
+                </form>
+
+                {% if perms.reclamos.change_reclamo %}
+                <a href="{% url 'editar_reclamo' reclamo.pk %}" class="btn btn-sm btn-warning">Editar</a>
+                {% endif %}
+
+                {% if perms.reclamos.delete_reclamo %}
+                <form action="{% url 'eliminar_reclamo' reclamo.pk %}" method="post" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No tienes reclamos pendientes.</p>
+{% endif %}
+{% endblock %}

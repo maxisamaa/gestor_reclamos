@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Reclamo{% endblock %}
+
+{% block content %}
+<h2>Eliminar Reclamo</h2>
+<p>¿Estás seguro que deseas eliminar el reclamo <strong>{{ reclamo.titulo }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a href="{% url 'lista_reclamos' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

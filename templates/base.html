@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestor de Reclamos{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'lista_reclamos' %}">GestorReclamos</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'lista_reclamos' %}">Todos los Reclamos </a>
+                    </li>
+                    {% if user.is_staff %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'mis_reclamos' %}">Mis Reclamos</a>
+                    </li>
+                    {% endif %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'lista_reclamos_resueltos' %}">Resueltos</a>
+                    </li>
+                    {% if perms.reclamos.add_reclamo %}
+                        <!-- Links CRUD solo para administradores -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'crear_reclamo' %}">Crear Reclamo</a>
+                        </li>
+                    {% endif %}
+                {% endif %}
+            </ul>
+
+            <div class="d-flex">
+                {% if user.is_authenticated %}
+                    <span class="text-white me-3">Hola, {{ user.username }}</span>
+                    <a href="{% url 'logout' %}" class="btn btn-sm btn-outline-light">Cerrar sesión</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-sm btn-outline-light">Iniciar sesión</a>
+                    <a href="{% url 'registro' %}" class="btn btn-sm btn-outline-light ms-2">Registrarse</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
